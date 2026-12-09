@@ -28,27 +28,27 @@ APK: [Download](https://drive.google.com/drive/folders/1J7HBizvt2QNP90FQHwGN_kod
 
 ## Key Capabilities to Highlight
 
-| Capability | What to Showcase |
-| :--- | :--- |
-| **Requirements-to-Tests Coverage** | Generate comprehensive test cases from a Jira story + PRD; surface automation gaps instantly. |
-| **Retro-Tagging** | Map legacy, untagged tests to Test Management IDs automatically via reviewable git diffs. |
-| **Parallel Chat Sessions** | Run planning, exploration, and execution concurrently in independent sessions. |
-| **Advanced Real-Device Exploration** | Drive native features on real devices: biometric bypass and camera/QR code injection. |
-| **AI RCA & Auto-Remediation** | Diagnose failures using real device logs and auto-correct broken locators in code. |
+| Capability                           | What to Showcase                                                                              |
+| :----------------------------------- | :-------------------------------------------------------------------------------------------- |
+| **Requirements-to-Tests Coverage**   | Generate comprehensive test cases from a Jira story + PRD; surface automation gaps instantly. |
+| **Retro-Tagging**                    | Map legacy, untagged tests to Test Management IDs automatically via reviewable git diffs.     |
+| **Parallel Chat Sessions**           | Run planning, exploration, and execution concurrently in independent sessions.                |
+| **Advanced Real-Device Exploration** | Drive native features on real devices: biometric bypass and camera/QR code injection.         |
+| **AI RCA & Auto-Remediation**        | Diagnose failures using real device logs and auto-correct broken locators in code.            |
 
 ---
 
 ## Agenda (30 Minutes)
 
-| Time | Segment | Focus Capability |
-| :--- | :--- | :--- |
-| **00–03 min** | Intro: Architecture, rules, and skills | Setup & Context |
-| **03–10 min** | Plan from Jira + PRD; review coverage gaps | Test Case Coverage |
-| **10–15 min** | Retro-tag legacy features to test cases | Retro-Tagging |
+| Time          | Segment                                             | Focus Capability        |
+| :------------ | :-------------------------------------------------- | :---------------------- |
+| **00–03 min** | Intro: Architecture, rules, and skills              | Setup & Context         |
+| **03–10 min** | Plan from Jira + PRD; review coverage gaps          | Test Case Coverage      |
+| **10–15 min** | Retro-tag legacy features to test cases             | Retro-Tagging           |
 | **15–23 min** | Explore real device (Biometric + QR scan); automate | Real-Device Exploration |
-| **23–26 min** | Trigger parallel execution across devices | Parallel Sessions |
-| **26–29 min** | Simulate broken locator; run AI RCA & remediation | AI RCA & Script Healing |
-| **29–30 min** | Review App Automate dashboard and wrap up | Recap |
+| **23–26 min** | Trigger parallel execution across devices           | Parallel Sessions       |
+| **26–29 min** | Simulate broken locator; run AI RCA & remediation   | AI RCA & Script Healing |
+| **29–30 min** | Review App Automate dashboard and wrap up           | Recap                   |
 
 > **Presenter Tip:** Kick off `npm install` and the app upload before the demo starts so you can present without downtime.
 
@@ -81,6 +81,7 @@ BStackBank-App-Automation-TC-WDIO/
 ## Prerequisites & One-Time Setup
 
 ### 1. Environment & Dependencies
+
 ```bash
 # Verify Node.js >= 18
 node -v
@@ -94,12 +95,15 @@ npm install
 ```
 
 ### 2. Test Companion Settings
+
 In the Test Companion panel, enable the following under **Mobile Settings**:
-* ✅ **Biometric bypass**
-* ✅ **Camera media injection**
-* ✅ **Use my App Automate Account**
+
+- ✅ **Biometric bypass**
+- ✅ **Camera media injection**
+- ✅ **Use my App Automate Account**
 
 ### 3. Test Management & Jira Setup
+
 1. **Create a Test Project:** In BrowserStack Test Management, create a blank project named `BStackBank Demo`. Use this exact name across all chat sessions.
 2. **Create a Jira Story:** Create a Jira ticket with the contents of `resources/Jira Story.pdf` as the description, and attach `resources/BrowserStack_Bank_PRD_v1.0.pdf`. Copy the ticket link for Session 1.
 3. **App Upload:** Upload the target APK/IPA to BrowserStack App Automate and copy its `bs://` App URL.
@@ -119,6 +123,7 @@ Run three Test Companion chats side-by-side to showcase parallel velocity. Rules
 ```
 
 ### Chat 1 — Test Planning & Coverage Gap Analysis
+
 **Goal:** Transform Jira requirements into test cases and find unautomated edge cases.
 
 1. **Generate test cases:**
@@ -130,29 +135,31 @@ Run three Test Companion chats side-by-side to showcase parallel velocity. Rules
 ---
 
 ### Chat 2 — Real-Device Exploration & Codegen
+
 **Goal:** Explore hardware-dependent flows (biometrics, camera) on a real device and generate WDIO steps.
 
 1. **Explore on device:**
    > `Create 2 comprehensive test cases for biometric authentication and image scanning by exploring the BStackBank app.`
-   * *Under the hood:* Test Companion activates the Pixel skill, enables camera injection with `resources/sample-qr-images/browserstack.jpeg`, and triggers biometrics.
+   - _Under the hood:_ Test Companion activates the Pixel skill, enables camera injection with `resources/sample-qr-images/browserstack.jpeg`, and triggers biometrics.
 2. **Automate into repo:**
    > Click **Automate** in the Test Grid to convert findings into step definitions and page objects matching your repository pattern.
 
 ---
 
 ### Chat 3 — Retro-Tagging, Execution & AI Remediation
+
 **Goal:** Tag legacy suites, trigger parallel runs, and heal broken locators live.
 
 1. **Retro-tag untagged tests:**
    > `Retro-tag the existing automated tests in features/ with their matching BrowserStack Test Management test cases. Show me the changes as a diff to review.`
-   * Review and accept the git diff adding case IDs directly to the `.feature` files.
+   - Review and accept the git diff adding case IDs directly to the `.feature` files.
 2. **Trigger parallel test run:**
    > `Run the entire test suite.`
-   * Open the BrowserStack App Automate dashboard to show two parallel threads running specs simultaneously.
+   - Open the BrowserStack App Automate dashboard to show two parallel threads running specs simultaneously.
 3. **AI RCA & Remediation:**
-   * Select the failed test in the **Failure Analysis** panel and click **Fix**.
-   * Run the AI-RCA pre-filled prompt
-   * Test Companion inspects real device accessibility trees, identifies the typo, updates the locator in code, and re-runs the spec to verify the fix.
+   - Select the failed test in the **Failure Analysis** panel and click **Fix**.
+   - Run the AI-RCA pre-filled prompt
+   - Test Companion inspects real device accessibility trees, identifies the typo, updates the locator in code, and re-runs the spec to verify the fix.
 
 ---
 
